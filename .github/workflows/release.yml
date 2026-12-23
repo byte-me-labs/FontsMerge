@@ -20,6 +20,31 @@ jobs:
       - name: Build Windows x64 executable
         run: go tool mygo build -skip-installer
 
+      - name: Install UPX
+        shell: pwsh
+        run: |
+          $url = "https://github.com/upx/upx/releases/download/v5.3.1/upx-5.3.1-win64.zip"
+          $zip = Join-Path $env:RUNNER_TEMP "upx.zip"
+          $dir = Join-Path $env:RUNNER_TEMP "upx"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne "9ff51d1646153b33e8c595b02a4f042fe76be6e7f0abcb752918373ac1f9af04") {
+            throw "UPX 压缩包 SHA256 校验失败: $hash"
+          }
+          Expand-Archive -Path $zip -DestinationPath $dir -Force
+          $upx = Get-ChildItem -Path $dir -Recurse -Filter "upx.exe" | Select-Object -First 1
+          if (-not $upx) { throw "未找到 upx.exe" }
+          $upx.Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & $upx.FullName --version | Select-Object -First 1
+
+      - name: Compress with UPX
+        shell: pwsh
+        run: |
+          $exe = "build/windows-amd64/FontsMerge.exe"
+          upx --best --lzma $exe
+          if ($LASTEXITCODE -ne 0) { throw "UPX 压缩失败" }
+          Get-Item $exe | Select-Object Name, Length
+
       - name: Upload executable to release
         shell: pwsh
         env:

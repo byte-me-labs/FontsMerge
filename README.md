@@ -65,7 +65,8 @@ go tool mygo build -skip-installer
 1. 工作流由 `release` 的 `published` 事件触发（需要工作流已存在于默认分支）。
 2. 检出代码后通过 `actions/setup-go` 安装 `go.mod` 指定的 Go 版本。
 3. 执行 `go tool mygo build -skip-installer`，生成带内嵌图标与版本信息的 `build\windows-amd64\FontsMerge.exe`。
-4. 使用 GitHub CLI 将该文件上传到当前 Release（同名文件会被覆盖），下载地址形如 `https://github.com/byte-me-labs/fonmerge/releases/download/<tag>/FontsMerge.exe`。
+4. 下载 UPX 5.3.1（win64，校验 SHA256）并执行 `upx --best --lzma` 压缩可执行文件，体积通常从约 12 MB 降到约 4 MB。
+5. 使用 GitHub CLI 将该文件上传到当前 Release（同名文件会被覆盖），下载地址形如 `https://github.com/byte-me-labs/fonmerge/releases/download/<tag>/FontsMerge.exe`。
 
 也可以用 GitHub CLI 一步创建并发布 Release 来触发构建：
 
