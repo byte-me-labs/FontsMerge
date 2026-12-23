@@ -11,7 +11,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/byte-me-labs/fonmerge/internal/fontmerge"
+	"github.com/byte-me-labs/fontsmerge/internal/fontmerge"
 )
 
 func winFont(t *testing.T, name string) string {

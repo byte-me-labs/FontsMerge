@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/byte-me-labs/fonmerge/internal/fontmerge"
-	"github.com/byte-me-labs/fonmerge/internal/presets"
+	"github.com/byte-me-labs/fontsmerge/internal/fontmerge"
+	"github.com/byte-me-labs/fontsmerge/internal/presets"
 )
 
 // The preview grid shows at most one page of glyphs of a single font at a

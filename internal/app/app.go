@@ -14,8 +14,8 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/byte-me-labs/fonmerge/internal/fontmerge"
-	"github.com/byte-me-labs/fonmerge/internal/presets"
+	"github.com/byte-me-labs/fontsmerge/internal/fontmerge"
+	"github.com/byte-me-labs/fontsmerge/internal/presets"
 )
 
 // The window is laid out for three panels side by side with a summary below.

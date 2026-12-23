@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/byte-me-labs/fonmerge/internal/fontmerge"
+	"github.com/byte-me-labs/fontsmerge/internal/fontmerge"
 )
 
 // preferredSystemFonts lists common Windows fonts to try first when a preview

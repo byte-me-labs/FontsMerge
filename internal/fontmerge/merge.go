@@ -6,7 +6,7 @@ import (
 	"math"
 	"sort"
 
-	"github.com/byte-me-labs/fonmerge/internal/presets"
+	"github.com/byte-me-labs/fontsmerge/internal/presets"
 )
 
 // Input pairs one source face with the presets it requests.

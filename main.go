@@ -7,7 +7,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/byte-me-labs/fonmerge/internal/app"
+	"github.com/byte-me-labs/fontsmerge/internal/app"
 )
 
 func main() {

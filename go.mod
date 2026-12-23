@@ -1,4 +1,4 @@
-module github.com/byte-me-labs/fonmerge
+module github.com/byte-me-labs/fontsmerge
 
 go 1.27.3
 

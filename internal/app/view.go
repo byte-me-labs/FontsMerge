@@ -7,7 +7,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/byte-me-labs/fonmerge/internal/presets"
+	"github.com/byte-me-labs/fontsmerge/internal/presets"
 )
 
 // view builds one frame of the window.
