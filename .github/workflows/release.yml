@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Build Windows x64 executable
+        run: go tool mygo build -skip-installer
+
+      - name: Upload executable to release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = "build/windows-amd64/FontsMerge.exe"
+          if (-not (Test-Path $exe)) { throw "构建产物不存在: $exe" }
+          gh release upload "${{ github.event.release.tag_name }}" $exe --clobber --repo "${{ github.repository }}"

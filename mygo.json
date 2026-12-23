@@ -1,0 +1,7 @@
+{
+  "name": "FontsMerge",
+  "identifier": "io.github.byte-me-labs.fontsmerge",
+  "version": "0.1.0",
+  "out": "build",
+  "icon": "internal/app/resources/icon.png"
+}
